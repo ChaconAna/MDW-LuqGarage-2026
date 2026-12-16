@@ -41,7 +41,8 @@ La especificación funcional completa y el mapa de pantallas del flujo principal
 | `/siniestros/[id]/ordenes-trabajo/nueva` | Selección de presupuestos aprobados y creación de Orden de Trabajo en `BORRADOR` | `ENCARGADO_DEL_TALLER` |
 | `/ordenes-trabajo` | Listado de todas las órdenes para el Encargado y sólo de las `FINALIZADA` para el Mecánico | `ENCARGADO_DEL_TALLER`, `MECANICO` |
 | `/ordenes-trabajo/[id]` | Consulta de la orden; incorporación de presupuestos, edición de observaciones por sector y finalización si está en `BORRADOR` | `ENCARGADO_DEL_TALLER` consulta y confecciona; `MECANICO` consulta sólo `FINALIZADA` |
-| `/sistema` | Galería del sistema de diseño | `RECEPCIONISTA`, `ENCARGADO_DEL_TALLER`, `MECANICO`, `ADMINISTRADOR` |
+
+Al ingresar, la Recepcionista y el Encargado acceden a `/siniestros`, y el Mecánico a `/ordenes-trabajo`. El Administrador permanece en `/`, con el aviso de que no hay pantallas disponibles para su rol y la opción de cerrar sesión; su interfaz de administración todavía no está implementada.
 
 Las pantallas privadas validan la sesión, el estado activo del Usuario y su rol vigente en el servidor. La interfaz utiliza Tailwind CSS 4 y componentes base de shadcn/ui, con un tema oscuro permanente y estilos reutilizables.
 

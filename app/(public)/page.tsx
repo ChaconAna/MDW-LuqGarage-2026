@@ -1,5 +1,7 @@
 import { ErrorAutenticacion, requerirUsuario, type UsuarioAutenticado } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { signOut } from "@/auth";
+import { Button } from "@/components/ui/button";
 
 export default async function Home() {
   let usuario: UsuarioAutenticado;
@@ -21,11 +23,8 @@ export default async function Home() {
     redirect("/siniestros");
   }
 
-  if (
-    usuario.rol === "MECANICO" ||
-    usuario.rol === "ADMINISTRADOR"
-  ) {
-    redirect("/sistema");
+  if (usuario.rol === "MECANICO") {
+    redirect("/ordenes-trabajo");
   }
 
   return (
@@ -37,6 +36,15 @@ export default async function Home() {
       <p className="mt-6 text-sm">
         No hay pantallas disponibles para tu rol.
       </p>
+      <form
+        action={async () => {
+          "use server";
+          await signOut({ redirectTo: "/login" });
+        }}
+        className="mt-6"
+      >
+        <Button type="submit">Cerrar sesión</Button>
+      </form>
     </main>
   );
 }

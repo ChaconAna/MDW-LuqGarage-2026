@@ -27,8 +27,12 @@ export default async function LoginPage() {
     redirect("/siniestros");
   }
 
-  if (usuario?.rol === "MECANICO" || usuario?.rol === "ADMINISTRADOR") {
-    redirect("/sistema");
+  if (usuario?.rol === "MECANICO") {
+    redirect("/ordenes-trabajo");
+  }
+
+  if (usuario?.rol === "ADMINISTRADOR") {
+    redirect("/");
   }
 
   return (
