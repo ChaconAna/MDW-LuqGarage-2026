@@ -130,7 +130,7 @@ describe("lectura y paginación OT", () => {
   it("muestra observaciones y tareas repetidas con sus dos procedencias", async () => {
     const pagina = html(await Detalle({ params: params() }));
     expect(pagina).toContain("Observación conservada"); expect(pagina.match(/Pintar puerta/g)).toHaveLength(2);
-    expect(pagina).toContain("Procedencia: Presupuesto P-1"); expect(pagina).toContain("Procedencia: Presupuesto P-2");
+    expect(pagina).toContain('<p>Pintar puerta</p><p class="text-sm">Presupuesto P-1</p>'); expect(pagina).toContain('<p>Pintar puerta</p><p class="text-sm">Presupuesto P-2</p>');
     expect(pagina).not.toContain("<input"); expect(pagina).not.toContain("<textarea");
   });
   it.each(["0", "-1", "abc", "1.5", ["2", "3"], String(Number.MAX_SAFE_INTEGER)])("redirige página inválida %j sin consultar", async (page) => {

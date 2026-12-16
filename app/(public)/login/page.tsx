@@ -27,8 +27,12 @@ export default async function LoginPage() {
     redirect("/siniestros");
   }
 
-  if (usuario?.rol === "MECANICO" || usuario?.rol === "ADMINISTRADOR") {
-    redirect("/sistema");
+  if (usuario?.rol === "MECANICO") {
+    redirect("/ordenes-trabajo");
+  }
+
+  if (usuario?.rol === "ADMINISTRADOR") {
+    redirect("/");
   }
 
   return (
@@ -37,11 +41,11 @@ export default async function LoginPage() {
         <LogoLuqGarage tamano="login" />
       </h1>
       <p className="mt-2 text-sm opacity-70">
-        Sistema de gestión para un taller de chapa y pintura.
+        Gestión de talleres de chapa y pintura.
       </p>
       {usuario ? (
         <p className="mt-6 text-sm">
-          Todavía no hay una pantalla disponible para tu rol.
+          No hay pantallas disponibles para tu rol.
         </p>
       ) : (
         <form

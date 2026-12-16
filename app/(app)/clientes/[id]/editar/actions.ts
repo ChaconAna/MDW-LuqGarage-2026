@@ -25,7 +25,7 @@ export async function actualizarClienteAction(
 
     const parametros = parametrosClienteSchema.safeParse({ id });
     if (!parametros.success) {
-      return { errores: {}, errorGeneral: "El id del cliente no es válido." };
+      return { errores: {}, errorGeneral: "El cliente indicado no es válido." };
     }
 
     const datos = actualizarClienteSchema.safeParse(entrada);

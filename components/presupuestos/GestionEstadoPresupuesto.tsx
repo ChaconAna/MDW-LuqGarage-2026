@@ -13,10 +13,10 @@ import { Button } from "@/components/ui/button";
 
 const operaciones = {
   envio: {
-    etiqueta: "Registrar envío externo",
+    etiqueta: "Registrar envío",
     destino: "ENVIADO",
     origen: "BORRADOR",
-    pendiente: "Registrando envío externo…",
+    pendiente: "Registrando envío…",
     accion: registrarEnvioPresupuestoAction,
   },
   aprobacion: {
@@ -91,9 +91,9 @@ export default function GestionEstadoPresupuesto({ presupuestoId, estado }: Gest
 
   return (
     <section aria-labelledby="gestion-estado-presupuesto" className="min-w-0 space-y-4 rounded-lg border border-current/20 p-4">
-      <h2 id="gestion-estado-presupuesto" className="text-xl font-semibold">Registro de comunicaciones externas</h2>
+      <h2 id="gestion-estado-presupuesto" className="text-xl font-semibold">Envío y respuesta de la aseguradora</h2>
       <p id="ayuda-transicion-presupuesto" className="text-sm">
-        Estas acciones registran comunicaciones realizadas fuera de LuqGarage. Registrá el envío ya realizado o la respuesta recibida de la aseguradora.
+        Registrá el envío o la respuesta de la aseguradora. LuqGarage no envía el presupuesto.
       </p>
       {resultado.errorGeneral ? <p ref={mensaje} role="alert" tabIndex={-1}>{resultado.errorGeneral}</p> : null}
       {resultado.mensajeExito ? <p ref={mensaje} role="status" tabIndex={-1}>{resultado.mensajeExito}</p> : null}
@@ -114,8 +114,8 @@ export default function GestionEstadoPresupuesto({ presupuestoId, estado }: Gest
             >{operaciones[operacion].etiqueta}</Button>)}
           </div>
           {confirmacion ? <div role="group" aria-labelledby="confirmacion-estado-titulo" aria-describedby="confirmacion-estado-descripcion" className="space-y-3 border-t border-current/20 pt-4">
-            <h3 id="confirmacion-estado-titulo" className="font-semibold">Confirmar registro de estado</h3>
-            <p id="confirmacion-estado-descripcion">Se registrará el estado {confirmacion.destino}. Confirmá únicamente si la comunicación externa ya ocurrió.</p>
+            <h3 id="confirmacion-estado-titulo" className="font-semibold">Confirmar cambio de estado</h3>
+            <p id="confirmacion-estado-descripcion">Se registrará el estado {confirmacion.destino}. Confirmá solo si ya enviaste el presupuesto o recibiste la respuesta.</p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button ref={botonConfirmar} type="submit" className="w-full sm:w-auto">Confirmar {confirmacion.destino}</Button>
               <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={() => {
@@ -127,7 +127,7 @@ export default function GestionEstadoPresupuesto({ presupuestoId, estado }: Gest
           </div> : null}
         </fieldset>
       </form>
-      {disponibles.length === 0 ? <p>No hay transiciones disponibles para este estado.</p> : null}
+      {disponibles.length === 0 ? <p>No hay cambios de estado disponibles.</p> : null}
       <p role="status">{pendiente && confirmando ? operaciones[confirmando].pendiente : null}</p>
     </section>
   );

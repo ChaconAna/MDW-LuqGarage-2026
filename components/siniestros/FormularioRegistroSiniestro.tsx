@@ -130,7 +130,6 @@ export default function FormularioRegistroSiniestro({
       onSubmit={registrar}
     >
       <p id="ayuda-registro-siniestro">
-        Completá los datos, seleccioná las tres entidades y adjuntá la documentación.
         Todos los datos son obligatorios, salvo las fotografías adicionales.
       </p>
 
@@ -224,9 +223,6 @@ export default function FormularioRegistroSiniestro({
             <p id="error-grado-dano" className="text-sm">{errores.gradoDano}</p>
           ) : null}
         </fieldset>
-        <p className="text-sm opacity-75">
-          La fecha de registro y el estado inicial se generarán al guardar.
-        </p>
       </fieldset>
 
       <fieldset
@@ -257,8 +253,7 @@ export default function FormularioRegistroSiniestro({
           Seleccioná una foto por categoría. Podés reemplazarla antes de registrar.
         </p>
         <p id="ayuda-archivos" className="text-sm opacity-75">
-          Los archivos quedan solo en esta pantalla. Si recargás o salís, deberás
-          seleccionarlos nuevamente.
+          Si recargás o salís antes de guardar, deberás volver a seleccionar los archivos.
         </p>
 
         {documentosObligatorios.map(({ tipo, etiqueta }) => (
@@ -325,7 +320,7 @@ export default function FormularioRegistroSiniestro({
 
       <div className="space-y-3">
         <p id="ayuda-envio" className="text-sm">
-          Completá los datos obligatorios y las tres selecciones. Máximo total: 4 MiB entre datos y archivos.
+          Máximo total: 4 MiB entre datos y archivos.
         </p>
         <p role="status" className="text-sm">
           {pendienteEnvio ? "Registrando… Esperá el resultado antes de salir de esta pantalla." :

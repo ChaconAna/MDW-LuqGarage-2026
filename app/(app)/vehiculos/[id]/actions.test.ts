@@ -56,7 +56,7 @@ describe("darDeBajaVehiculoAction", () => {
     { id }, { id, confirmado: false }, { id, confirmado: "true" },
     { ...entrada, activo: true }, null,
   ])("rechaza ID o confirmación inválidos: %j", async (datos) => {
-    expect((await darDeBajaVehiculoAction(datos)).errorGeneral).toMatch(/identificador o la confirmación/);
+    expect((await darDeBajaVehiculoAction(datos)).errorGeneral).toBe("La solicitud de baja no es válida.");
     expect(deps.baja).not.toHaveBeenCalled();
     expect(deps.revalidar).not.toHaveBeenCalled();
   });

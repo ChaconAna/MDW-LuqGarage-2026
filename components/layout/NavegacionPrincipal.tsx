@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
 export type EnlaceNavegacion = {
-  href: "/siniestros" | "/presupuestos" | "/clientes" | "/vehiculos" | "/ordenes-trabajo" | "/sistema";
+  href: "/siniestros" | "/presupuestos" | "/clientes" | "/vehiculos" | "/ordenes-trabajo";
   etiqueta: string;
 };
 
@@ -20,14 +20,14 @@ export default function NavegacionPrincipal({ enlaces }: NavegacionPrincipalProp
   return (
     <nav aria-label="Navegación principal">
       <ul className="flex flex-wrap items-stretch gap-2">
-        {enlaces.map(({ href, etiqueta }, indice) => {
+        {enlaces.map(({ href, etiqueta }) => {
           const paginaActual = pathname === href;
           const seccionActiva = paginaActual || pathname.startsWith(`${href}/`);
 
           return (
             <li
               key={href}
-              className={`min-w-0 max-w-full ${href === "/sistema" && indice > 0 ? "border-l border-border pl-2 sm:ml-auto" : ""}`}
+              className="min-w-0 max-w-full"
             >
               <Button
                 asChild

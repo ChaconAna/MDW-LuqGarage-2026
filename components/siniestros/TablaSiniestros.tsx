@@ -48,13 +48,13 @@ export default function TablaSiniestros({
         id="alcance-filtro-siniestros"
         className="mt-2 text-sm opacity-75"
       >
-        Cargados {siniestros.length} de {total} siniestros. El filtro busca solo
-        entre los registros de la página actual.
+        {total} {total === 1 ? "siniestro registrado" : "siniestros registrados"}.
+        {" "}La búsqueda se limita a esta página.
       </p>
 
       <div className="mt-6">
         <label htmlFor="filtro-numero-siniestro" className="block text-sm font-medium">
-          Filtrar por número de siniestro
+          Buscar por número de siniestro
         </label>
         <Input
           id="filtro-numero-siniestro"
@@ -67,8 +67,7 @@ export default function TablaSiniestros({
       </div>
 
       <p role="status" className="mt-3 text-sm opacity-75">
-        Coincidencias en los registros cargados: {siniestrosFiltrados.length} de{" "}
-        {siniestros.length}.
+        {termino ? `Resultados en esta página: ${siniestrosFiltrados.length}.` : null}
       </p>
 
       <nav
@@ -156,7 +155,7 @@ export default function TablaSiniestros({
             {siniestrosFiltrados.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-4 py-6 text-center">
-                  No hay siniestros que coincidan con el número ingresado.
+                  No hay resultados en esta página.
                 </td>
               </tr>
             ) : (

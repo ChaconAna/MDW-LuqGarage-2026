@@ -23,7 +23,7 @@ export default function ClientesError({ reset }: ClientesErrorProps) {
               No pudimos cargar los clientes
             </h2>
             <p className="mt-2 text-sm opacity-75">
-              Ocurrió un problema inesperado. Intentá nuevamente.
+              Intentá nuevamente.
             </p>
           </div>
 

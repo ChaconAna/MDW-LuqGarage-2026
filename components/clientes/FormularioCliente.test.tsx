@@ -97,7 +97,7 @@ describe("FormularioCliente", () => {
     }
     expect(pagina).toContain("San Martín — Buenos Aires");
     expect(pagina).toContain("Página 1 de 2");
-    expect(pagina).toContain("Buscar por Localidad o Provincia");
+    expect(pagina).toContain("Buscar por localidad o provincia");
     expect(pagina).toContain("Guardar cliente");
     expect(pagina).toContain('href="/clientes"');
     expect(pagina).toContain("Cancelar");

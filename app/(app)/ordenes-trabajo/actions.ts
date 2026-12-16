@@ -46,7 +46,7 @@ export async function crearOrdenTrabajoAction(
         case "PRESUPUESTO_NO_ENCONTRADO": return { errorGeneral: "Uno o más presupuestos seleccionados ya no existen." };
         case "PRESUPUESTO_NO_APROBADO": return { errorGeneral: "Todos los presupuestos deben estar APROBADOS. Revisá la selección." };
         case "PRESUPUESTO_OTRO_SINIESTRO": return { errorGeneral: "Todos los presupuestos deben pertenecer a este siniestro." };
-        case "PRESUPUESTO_YA_ASOCIADO": return { errorGeneral: "Otro registro ya asoció un presupuesto seleccionado a una orden de trabajo. Revisá la selección." };
+        case "PRESUPUESTO_YA_ASOCIADO": return { errorGeneral: "Un presupuesto seleccionado ya pertenece a una orden de trabajo. Revisá la selección." };
         default: {
           const inesperado: never = resultado;
           throw new Error(`Resultado inesperado: ${inesperado}`);
@@ -70,7 +70,7 @@ export async function consultarPresupuestosDisponiblesAction(siniestroId: string
     await requerirRol(["ENCARGADO_DEL_TALLER"]);
     const parametro = parametrosOrdenTrabajoSchema.safeParse({ id: siniestroId });
     const query = listadoOrdenesTrabajoQuerySchema.safeParse({ page, limit: 10 });
-    if (!parametro.success || !query.success || Array.isArray(page)) return { ok: false, error: "Los parámetros del catálogo no son válidos." } as const;
+    if (!parametro.success || !query.success || Array.isArray(page)) return { ok: false, error: "La selección o la página no son válidas." } as const;
     let datos = await listarPresupuestosAprobadosDisponibles(parametro.data.id, query.data.page, 10);
     const pagina = Math.min(query.data.page, Math.max(1, Math.ceil(datos.total / 10)));
     if (pagina !== query.data.page) datos = await listarPresupuestosAprobadosDisponibles(parametro.data.id, pagina, 10);
@@ -113,7 +113,7 @@ export async function incorporarPresupuestosOrdenTrabajoAction(id: unknown, entr
     }
     revalidatePath(`/siniestros/${resultado.ordenTrabajo.siniestro.id}/ordenes-trabajo/nueva`);
     for (const presupuestoId of datos.data.presupuestoIds) revalidatePath(`/presupuestos/${presupuestoId}`);
-    return confirmarGestion(resultado.ordenTrabajo, "Los presupuestos se incorporaron a la orden de trabajo.");
+    return confirmarGestion(resultado.ordenTrabajo, "Presupuestos incorporados a la orden de trabajo.");
   } catch (error: unknown) { return { errorGeneral: mensajeError(error) }; }
 }
 
@@ -152,6 +152,6 @@ export async function finalizarOrdenTrabajoAction(id: unknown): Promise<EstadoCr
         default: { const inesperado: never = resultado; throw new Error(`Resultado inesperado: ${inesperado}`); }
       }
     }
-    return confirmarGestion(resultado.ordenTrabajo, "La confección de la orden de trabajo quedó FINALIZADA.");
+    return confirmarGestion(resultado.ordenTrabajo, "Confección finalizada. La orden está disponible para consulta.");
   } catch (error: unknown) { return { errorGeneral: mensajeError(error) }; }
 }

@@ -160,7 +160,7 @@ describe("diagnóstico temporal de aprobación E2E", () => {
     vi.stubEnv(variable, valor);
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     expect(await registrarAprobacionPresupuestoAction(id)).toEqual({
-      mensajeExito: "La respuesta externa de aprobación quedó registrada.",
+      mensajeExito: "Aprobación registrada.",
     });
     expect(log).not.toHaveBeenCalled();
   });
@@ -178,7 +178,7 @@ describe("diagnóstico temporal de aprobación E2E", () => {
     } finally {
       resolver();
     }
-    expect(await operacion).toEqual({ mensajeExito: "La respuesta externa de aprobación quedó registrada." });
+    expect(await operacion).toEqual({ mensajeExito: "Aprobación registrada." });
     expect(log.mock.calls).toEqual([
       ["[E2E-APROBACION] action_inicio"],
       ["[E2E-APROBACION] action_retorno", { resultado: "exito", duracionMs: expect.any(Number) }],

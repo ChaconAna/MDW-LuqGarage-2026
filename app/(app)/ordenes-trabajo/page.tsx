@@ -21,7 +21,7 @@ export default async function OrdenesTrabajoPage({ searchParams }: {
   if (query.data.page > totalPaginas) redirect(hrefPagina(totalPaginas));
   return <main><ContenedorPagina ancho="narrow"><div className="space-y-6">
     <h1 className="text-2xl font-bold">Órdenes de trabajo</h1>
-    {autorizacion.usuario.rol === "MECANICO" ? <p>Se muestran únicamente órdenes FINALIZADAS.</p> : null}
+    {autorizacion.usuario.rol === "MECANICO" ? <p>Solo órdenes finalizadas.</p> : null}
     {total === 0 ? <p>No hay órdenes de trabajo disponibles.</p> : <ul className="space-y-4">
       {ordenesTrabajo.map((orden) => <li key={orden.id} className="min-w-0 break-words rounded-lg border border-current/20 p-4">
         <Link className={clasesEnlaceTexto} href={`/ordenes-trabajo/${orden.id}`}>Orden de trabajo {orden.id}</Link>

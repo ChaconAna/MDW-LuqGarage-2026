@@ -20,7 +20,7 @@ import Gestion from "@/components/presupuestos/GestionEstadoPresupuesto";
 const root = createRoot(document.getElementById("root"));
 const presupuestoId = "10000000-0000-4000-8000-000000000001";
 const destinos = {envio: "ENVIADO", aprobacion: "APROBADO", rechazo: "RECHAZADO"};
-const mensajes = {envio: "El envío externo del presupuesto quedó registrado.", aprobacion: "La respuesta externa de aprobación quedó registrada.", rechazo: "La respuesta externa de rechazo quedó registrada."};
+const mensajes = {envio: "Envío del presupuesto registrado.", aprobacion: "Aprobación registrada.", rechazo: "Rechazo registrado."};
 let estadoServidor, llamadas, diferir, resolver, respuesta, fallaTransporte, montaje = 0;
 const pausa = ms => new Promise(resolve => setTimeout(resolve, ms));
 const exigir = (valor, mensaje) => {if (!valor) throw new Error(mensaje);};
@@ -80,12 +80,12 @@ async function exito(origen, etiqueta, destino, operacion) {
 const pruebas = [
   async () => {
     await montar("BORRADOR");
-    exigir(boton("Registrar envío externo") && !boton("Registrar aprobación") && !boton("Registrar rechazo"), "Controles de BORRADOR");
-    exigir(texto().includes("fuera de LuqGarage"), "Aclara comunicación externa");
+    exigir(boton("Registrar envío") && !boton("Registrar aprobación") && !boton("Registrar rechazo"), "Controles de BORRADOR");
+    exigir(texto().includes("LuqGarage no envía el presupuesto."), "Aclara comunicación externa");
     document.querySelector("form").dispatchEvent(new Event("submit", {bubbles: true, cancelable: true}));
     exigir(llamadas.length === 0, "No envía sin confirmar");
-    const origen = boton("Registrar envío externo");
-    await elegir("Registrar envío externo", "ENVIADO");
+    const origen = boton("Registrar envío");
+    await elegir("Registrar envío", "ENVIADO");
     exigir(llamadas.length === 0, "Abrir confirmación no persiste");
     boton("Cancelar").click(); await hasta(() => !document.querySelector('[role="group"]'));
     exigir(llamadas.length === 0 && estadoServidor === "BORRADOR", "Cancelar no modifica información");
@@ -93,7 +93,7 @@ const pruebas = [
   },
   async () => {
     await montar("ENVIADO");
-    exigir(!boton("Registrar envío externo"), "No permite reenviar");
+    exigir(!boton("Registrar envío"), "No permite reenviar");
     await elegir("Registrar aprobación", "APROBADO");
     await elegir("Registrar rechazo", "RECHAZADO");
     exigir(!boton("Confirmar APROBADO"), "Sólo una confirmación activa");
@@ -101,8 +101,8 @@ const pruebas = [
     exigir(llamadas.length === 0, "Elegir o cancelar no invoca Actions");
   },
   async () => {
-    await exito("BORRADOR", "Registrar envío externo", "ENVIADO", "envio");
-    exigir(boton("Registrar aprobación") && boton("Registrar rechazo") && !boton("Registrar envío externo"), "Controles actualizados para ENVIADO");
+    await exito("BORRADOR", "Registrar envío", "ENVIADO", "envio");
+    exigir(boton("Registrar aprobación") && boton("Registrar rechazo") && !boton("Registrar envío"), "Controles actualizados para ENVIADO");
   },
   async () => {
     await exito("ENVIADO", "Registrar aprobación", "APROBADO", "aprobacion");
@@ -142,7 +142,7 @@ const pruebas = [
   },
   async () => {
     await montar("BORRADOR"); fallaTransporte = true;
-    await elegir("Registrar envío externo", "ENVIADO"); await confirmar("ENVIADO");
+    await elegir("Registrar envío", "ENVIADO"); await confirmar("ENVIADO");
     await hasta(() => document.querySelector('[role="alert"]'));
     exigir(texto().includes("No pudimos confirmar"), "Informa incertidumbre");
     exigir(!texto().includes("detalle-tecnico"), "No expone el error técnico");

@@ -189,7 +189,7 @@ const pruebas = [
     await hasta(() => !document.getElementById("costo-" + id(1)));
     await agregar("repuestos", 1); document.querySelector('[aria-label="Quitar repuesto Repuesto 1"]').click();
     await hasta(() => !document.getElementById("cantidad-" + id(101)));
-    exigir(texto().includes("No incorporaste repuestos."), "Todos los repuestos son opcionales");
+    exigir(texto().includes("Sin repuestos."), "Todos los repuestos son opcionales");
     await escribir("costo-" + id(2), "0.00"); await escribir("numero-presupuesto", "P-SIN-REPUESTOS"); await enviar();
     exigir(llamadas[0].datos.repuestos.length === 0, "Envía colección opcional vacía");
   },

@@ -30,9 +30,9 @@ export default async function PresupuestosSiniestro({ siniestroId, rol, paginaPa
 
   return (
     <section aria-labelledby="presupuestos-siniestro" className="min-w-0 space-y-4 rounded-lg border border-current/20 p-4">
-      <h2 id="presupuestos-siniestro" className="text-xl font-semibold">Presupuestos asociados</h2>
+      <h2 id="presupuestos-siniestro" className="text-xl font-semibold">Presupuestos</h2>
       {rol === "ENCARGADO_DEL_TALLER" ? <Link href={`${base}/presupuestos/nuevo`} className={`${clasesEnlaceTexto} inline-block`}>Crear presupuesto</Link> : null}
-      {total === 0 ? <p>No hay presupuestos asociados a este siniestro.</p> : (
+      {total === 0 ? <p>No hay presupuestos para este siniestro.</p> : (
         <ul className="space-y-3">
           {presupuestos.map((presupuesto) => <li key={presupuesto.id} className="break-words">
             <Link href={`/presupuestos/${presupuesto.id}`} className={clasesEnlaceTexto}>Presupuesto {presupuesto.numeroPresupuesto}</Link>

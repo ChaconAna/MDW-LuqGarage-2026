@@ -79,7 +79,7 @@ export async function consultarCatalogoVehiculoAction(entrada: unknown) {
   try {
     await requerirRol(["RECEPCIONISTA", "ENCARGADO_DEL_TALLER"]);
     const resultado = catalogoVehiculoQuerySchema.safeParse(entrada);
-    if (!resultado.success) return { ok: false, error: "Los parámetros del catálogo no son válidos." } as const;
+    if (!resultado.success) return { ok: false, error: "La selección o la página no son válidas." } as const;
     const datos = resultado.data;
     const consultar = (pagina: number) => datos.tipo === "marcas"
       ? listarMarcas(pagina, datos.limit)

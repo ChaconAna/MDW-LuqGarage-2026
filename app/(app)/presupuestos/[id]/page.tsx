@@ -31,6 +31,5 @@ export default async function PresupuestoDetallePage({ params }: { params: Promi
       {presupuesto.repuestos.length === 0 ? <p>Sin repuestos.</p> : <ul className="space-y-2">{presupuesto.repuestos.map((detalle) => <li key={detalle.id} className="break-words">{detalle.repuesto.nombre}: {detalle.cantidad} unidades</li>)}</ul>}
     </section>
     <p className="font-semibold">Total de reparaciones: {presupuesto.total}</p>
-    <p className="text-sm">Los repuestos no integran el total.</p>
   </div></ContenedorPagina></main>;
 }

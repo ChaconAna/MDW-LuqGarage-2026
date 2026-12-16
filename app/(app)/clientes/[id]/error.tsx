@@ -28,7 +28,7 @@ export default function ClienteDetalleError({
               No pudimos cargar el cliente
             </h2>
             <p className="mt-2 text-sm opacity-75">
-              Ocurrió un problema inesperado. Intentá nuevamente.
+              Intentá nuevamente.
             </p>
           </div>
 

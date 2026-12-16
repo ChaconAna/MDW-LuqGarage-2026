@@ -28,7 +28,6 @@ export default function SelectorAseguradoraActiva({
   pagina,
   totalPaginas,
   total,
-  limite,
 }: SelectorAseguradoraActivaProps) {
   const { pendiente, seleccionar, hrefPagina } = useNavegacionSelectores();
 
@@ -54,8 +53,7 @@ export default function SelectorAseguradoraActiva({
         <fieldset className="space-y-3" aria-describedby={errorSeleccion ? "error-seleccion-aseguradora" : undefined}>
           <legend className="font-medium">Seleccionar aseguradora activa</legend>
           <p>
-            Mostrando {aseguradoras.length} de {total} aseguradoras activas (hasta {limite}{" "}
-            por página).
+            {total} {total === 1 ? "aseguradora activa" : "aseguradoras activas"}.
           </p>
           <ul className="divide-y divide-current/20 rounded-lg border border-current/20">
             {aseguradoras.map((aseguradora) => (

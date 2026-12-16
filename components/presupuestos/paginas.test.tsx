@@ -148,6 +148,6 @@ describe("presupuestos del siniestro", () => {
   it("presenta el estado vacío", async () => {
     d.listar.mockResolvedValue({ presupuestos: [], total: 0 });
     const html = renderToStaticMarkup(await PresupuestosSiniestro({ siniestroId, rol, paginaParametro: undefined }));
-    expect(html).toContain("No hay presupuestos asociados"); expect(html).not.toContain("Página 1");
+    expect(html).toContain("No hay presupuestos para este siniestro."); expect(html).not.toContain("Página 1");
   });
 });

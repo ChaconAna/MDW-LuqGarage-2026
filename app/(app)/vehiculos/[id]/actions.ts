@@ -18,7 +18,7 @@ export async function darDeBajaVehiculoAction(entrada: unknown): Promise<EstadoB
 
     const datos = bajaVehiculoSchema.safeParse(entrada);
     if (!datos.success) {
-      return { errorGeneral: "El identificador o la confirmación de baja no son válidos." };
+      return { errorGeneral: "La solicitud de baja no es válida." };
     }
 
     const { id } = datos.data;
@@ -37,7 +37,7 @@ export async function darDeBajaVehiculoAction(entrada: unknown): Promise<EstadoB
     revalidatePath("/siniestros/nuevo");
     return {
       inactivo: true,
-      mensajeExito: "Vehículo dado de baja. Sus datos e historial se conservan; ya no puede utilizarse en nuevas operaciones.",
+      mensajeExito: "Vehículo dado de baja.",
     };
   } catch (error: unknown) {
     if (error instanceof ErrorAutenticacion) {

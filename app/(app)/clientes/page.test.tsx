@@ -291,7 +291,7 @@ describe("detalle de cliente", () => {
     expect(pagina).toContain("Nombre 2");
     expect(pagina).toContain("Inactivo");
     expect(pagina).not.toContain("Dar de baja");
-    expect(pagina).toContain("Sus datos e historial se conservan");
+    expect(pagina).toContain("Conserva su historial y no está disponible para nuevos registros.");
     expect(pagina).toContain(`href="/clientes/${clienteId}/editar"`);
   });
 

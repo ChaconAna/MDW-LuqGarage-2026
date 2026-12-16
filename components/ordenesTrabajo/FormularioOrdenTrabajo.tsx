@@ -106,7 +106,7 @@ export default function FormularioOrdenTrabajo({ siniestroId, inicial, incorpora
       </nav>
       <section aria-labelledby="resumen-seleccion" className="space-y-3">
         <h2 id="resumen-seleccion" className="text-xl font-semibold">Selección ({seleccionados.length})</h2>
-        {seleccionados.length === 0 ? <p>Seleccioná al menos un presupuesto para crear la orden.</p> : <ul className="space-y-3">
+        {seleccionados.length === 0 ? <p>Seleccioná al menos un presupuesto.</p> : <ul className="space-y-3">
           {seleccionados.map((item) => <li key={item.id} className="flex flex-wrap items-center gap-3">
             <span className="min-w-0 break-words">Presupuesto {item.numeroPresupuesto}</span>
             <Button type="button" variant="outline" aria-label={`Quitar de la selección el presupuesto ${item.numeroPresupuesto}`} onClick={() => quitar(item.id)}>Quitar selección</Button>

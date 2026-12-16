@@ -61,7 +61,7 @@ export default function SelectorLocalidad({
           setErrorCatalogo(resultado.error);
         }
       } catch {
-        setErrorCatalogo("No pudimos cargar las Localidades. Intentá nuevamente.");
+        setErrorCatalogo("No pudimos cargar las localidades. Intentá nuevamente.");
       } finally {
         bloqueo.current = false;
       }
@@ -89,13 +89,13 @@ export default function SelectorLocalidad({
           Localidad (obligatoria)
         </h2>
         <p className="mt-1 text-sm opacity-75">
-          La Provincia se obtiene de la Localidad seleccionada.
+          La provincia se completa al elegir la localidad.
         </p>
       </div>
 
       <div className="space-y-2">
         <label htmlFor="buscar-localidad" className="block font-medium">
-          Buscar por Localidad o Provincia
+          Buscar por localidad o provincia
         </label>
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row">
           <Input
@@ -118,7 +118,7 @@ export default function SelectorLocalidad({
       </div>
 
       {datos.total === 0 ? (
-        <p>No hay Localidades que coincidan con la búsqueda.</p>
+        <p>No hay localidades disponibles para esta búsqueda.</p>
       ) : (
         <div className="space-y-2">
           <label htmlFor="localidad-cliente" className="block font-medium">
@@ -139,7 +139,7 @@ export default function SelectorLocalidad({
             aria-describedby={error ? "error-localidad-cliente" : undefined}
             className="h-10 w-full min-w-0 rounded-md border border-current/30 bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            <option value="">Elegí una Localidad de esta página</option>
+            <option value="">Elegí una localidad</option>
             {datos.localidades.map((localidad) => (
               <option key={localidad.id} value={localidad.id}>
                 {localidad.nombre} — {localidad.provincia.nombre}
@@ -155,11 +155,11 @@ export default function SelectorLocalidad({
           {seleccionada.provincia.nombre}
         </p>
       ) : (
-        <p className="text-sm">Todavía no seleccionaste una Localidad.</p>
+        <p className="text-sm">No seleccionaste una localidad.</p>
       )}
 
       <nav
-        aria-label="Paginación de Localidades"
+        aria-label="Paginación de localidades"
         className="flex flex-wrap items-center gap-3"
       >
         <Button
@@ -185,8 +185,8 @@ export default function SelectorLocalidad({
 
       <p role="status" className="text-sm opacity-75">
         {pendiente
-          ? "Cargando Localidades…"
-          : `${datos.total} Localidades encontradas.`}
+          ? "Cargando localidades…"
+          : `${datos.total} localidades encontradas.`}
       </p>
       {errorCatalogo ? <p role="alert">{errorCatalogo}</p> : null}
       {error ? (

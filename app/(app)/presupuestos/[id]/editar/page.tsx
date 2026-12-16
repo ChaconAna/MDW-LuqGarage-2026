@@ -18,12 +18,12 @@ export default async function PresupuestoEditarPage({ params }: { params: Promis
   const presupuesto = await obtenerPresupuestoPorId(parametro.data.id);
   if (!presupuesto) notFound();
   const volver = <Link href={`/presupuestos/${presupuesto.id}`} className={clasesEnlaceTexto}>Volver al presupuesto</Link>;
-  if (!puedeEditarPresupuesto(presupuesto.estado)) return <main><ContenedorPagina ancho="narrow"><div className="space-y-4">{volver}<h1 className="text-2xl font-bold">Presupuesto no editable</h1><p>El presupuesto ya no está en BORRADOR. Estado actual: {presupuesto.estado}.</p></div></ContenedorPagina></main>;
+  if (!puedeEditarPresupuesto(presupuesto.estado)) return <main><ContenedorPagina ancho="narrow"><div className="space-y-4">{volver}<h1 className="text-2xl font-bold">Presupuesto no editable</h1><p>Solo se pueden editar borradores. Estado actual: {presupuesto.estado}.</p></div></ContenedorPagina></main>;
   const [reparaciones, repuestos] = await Promise.all([listarReparaciones(1, 10), listarRepuestos(1, 10)]);
   return <main><ContenedorPagina ancho="narrow"><div className="min-w-0 space-y-6">
     {volver}
-    <h1 className="text-2xl font-bold">Editar presupuesto BORRADOR</h1>
-    <p className="break-words">Siniestro asociado: {presupuesto.siniestro.numeroSiniestro}. Esta asociación no puede modificarse.</p>
+    <h1 className="text-2xl font-bold">Editar presupuesto</h1>
+    <p className="break-words">Siniestro: {presupuesto.siniestro.numeroSiniestro}.</p>
     <FormularioPresupuesto inicial={serializarDetallePresupuesto(presupuesto)} catalogoReparaciones={reparaciones} catalogoRepuestos={repuestos} />
   </div></ContenedorPagina></main>;
 }

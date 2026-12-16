@@ -24,14 +24,13 @@ const enlaces: EnlaceNavegacion[] = [
   { href: "/clientes", etiqueta: "Clientes" },
   { href: "/vehiculos", etiqueta: "Vehículos" },
   { href: "/ordenes-trabajo", etiqueta: "Órdenes de trabajo" },
-  { href: "/sistema", etiqueta: "Sistema" },
 ];
 const roles = ["RECEPCIONISTA", "ENCARGADO_DEL_TALLER", "MECANICO", "ADMINISTRADOR"] as const;
 const destinosPorRol = {
-  RECEPCIONISTA: ["/siniestros", "/presupuestos", "/clientes", "/vehiculos", "/sistema"],
-  ENCARGADO_DEL_TALLER: ["/siniestros", "/presupuestos", "/clientes", "/vehiculos", "/ordenes-trabajo", "/sistema"],
-  MECANICO: ["/ordenes-trabajo", "/sistema"],
-  ADMINISTRADOR: ["/sistema"],
+  RECEPCIONISTA: ["/siniestros", "/presupuestos", "/clientes", "/vehiculos"],
+  ENCARGADO_DEL_TALLER: ["/siniestros", "/presupuestos", "/clientes", "/vehiculos", "/ordenes-trabajo"],
+  MECANICO: ["/ordenes-trabajo"],
+  ADMINISTRADOR: [],
 } as const;
 const correo = "usuario.con.un.correo.muy.largo.para.comprobar.el.encabezado@taller.ejemplo.test";
 
@@ -82,7 +81,7 @@ describe("sección activa de la navegación", () => {
     expect(actual).toContain("border-b-link");
   });
 
-  it.each(["/", "/siniestros-extra", "/clientes2", "/vehiculos-extra/123", "/ordenes-trabajo-extra", "/sistema-extra", "/presupuestos-extra", "/presupuestos2/123"])(
+  it.each(["/", "/siniestros-extra", "/clientes2", "/vehiculos-extra/123", "/ordenes-trabajo-extra", "/presupuestos-extra", "/presupuestos2/123"])(
     "no marca coincidencias incorrectas para %s", (ruta) => {
       deps.pathname.mockReturnValue(ruta);
       expect(renderToStaticMarkup(<NavegacionPrincipal enlaces={enlaces} />)).not.toContain("aria-current");
@@ -105,7 +104,7 @@ describe("selección de enlaces en el servidor", () => {
     const html = await encabezado();
     expect([...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1])).toEqual(destinosPorRol[rol]);
     expect(html.includes(">Presupuestos</a>")).toBe(rol === "RECEPCIONISTA" || rol === "ENCARGADO_DEL_TALLER");
-    expect(html).toContain('aria-label="Navegación principal"');
+    expect(html.includes('aria-label="Navegación principal"')).toBe(destinosPorRol[rol].length > 0);
     expect(html).toContain('alt="LuqGarage"');
     expect(html).toContain('type="submit"');
     expect(html).toContain("Cerrar sesión");
@@ -129,7 +128,7 @@ describe("selección de enlaces en el servidor", () => {
 
   it("no agrega un enlace por visitar una ruta fuera de los enlaces recibidos", () => {
     deps.pathname.mockReturnValue("/presupuestos");
-    const html = renderToStaticMarkup(<NavegacionPrincipal enlaces={[{ href: "/sistema", etiqueta: "Sistema" }]} />);
+    const html = renderToStaticMarkup(<NavegacionPrincipal enlaces={[{ href: "/ordenes-trabajo", etiqueta: "Órdenes de trabajo" }]} />);
     expect(html).not.toContain('href="/presupuestos"');
     expect(html).not.toContain("aria-current");
   });
@@ -168,15 +167,18 @@ describe.skipIf(!navegador)("encabezado adaptable y accesible en navegador", () 
     await page.setViewportSize({ width: ancho, height: 900 });
     for (const rol of roles) {
       prepararRol(rol);
-      const rutaActual = rol === "RECEPCIONISTA" || rol === "ENCARGADO_DEL_TALLER" ? "/presupuestos" : destinosPorRol[rol][0];
+      const rutaActual = rol === "RECEPCIONISTA" || rol === "ENCARGADO_DEL_TALLER" ? "/presupuestos" : destinosPorRol[rol][0] ?? "/";
       deps.pathname.mockReturnValue(rutaActual);
       await page.setContent(`<!doctype html><html lang="es" class="dark"><head><meta charset="utf-8"><base href="http://luqgarage.test"><style>${css}</style></head><body>${await encabezado()}</body></html>`);
       const logo = page.getByRole("img", { name: "LuqGarage" });
       await esperar.poll(() => logo.evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)).toBe(true);
       const nav = page.getByRole("navigation", { name: "Navegación principal" });
       expect(await nav.locator("a").evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual(destinosPorRol[rol]);
-      await esperar(nav.locator('[aria-current="page"]')).toHaveCount(1);
-      await esperar(nav.locator('[aria-current="page"]')).toHaveAttribute("href", rutaActual);
+      await esperar(nav).toHaveCount(destinosPorRol[rol].length > 0 ? 1 : 0);
+      await esperar(nav.locator('[aria-current="page"]')).toHaveCount(destinosPorRol[rol].length > 0 ? 1 : 0);
+      if (destinosPorRol[rol].length > 0) {
+        await esperar(nav.locator('[aria-current="page"]')).toHaveAttribute("href", rutaActual);
+      }
       const salir = page.getByRole("button", { name: "Cerrar sesión" });
       const cajas = await Promise.all([logo.boundingBox(), page.getByText(correo, { exact: true }).boundingBox(), salir.boundingBox()]);
       for (let i = 0; i < cajas.length; i++) {
@@ -189,7 +191,9 @@ describe.skipIf(!navegador)("encabezado adaptable y accesible en navegador", () 
         }
       }
       expect(cajas[0]!.width / cajas[0]!.height).toBeCloseTo(270 / 203, 2);
-      expect((await nav.boundingBox())!.y).toBeGreaterThanOrEqual(Math.max(...cajas.map((caja) => caja!.y + caja!.height)));
+      if (destinosPorRol[rol].length > 0) {
+        expect((await nav.boundingBox())!.y).toBeGreaterThanOrEqual(Math.max(...cajas.map((caja) => caja!.y + caja!.height)));
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
       const controles = [salir, ...await nav.locator("a").all()];

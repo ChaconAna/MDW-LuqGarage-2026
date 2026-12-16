@@ -55,7 +55,6 @@ export default async function AppLayout({ children }: AppLayoutProps) {
   if (rol === "ENCARGADO_DEL_TALLER" || rol === "MECANICO") {
     enlaces.push({ href: "/ordenes-trabajo", etiqueta: "Órdenes de trabajo" });
   }
-  enlaces.push({ href: "/sistema", etiqueta: "Sistema" });
 
   return (
     <>
@@ -90,9 +89,11 @@ export default async function AppLayout({ children }: AppLayoutProps) {
               </form>
             </div>
           </div>
-          <div className="mt-5 border-t border-border pt-4">
-            <NavegacionPrincipal enlaces={enlaces} />
-          </div>
+          {enlaces.length > 0 ? (
+            <div className="mt-5 border-t border-border pt-4">
+              <NavegacionPrincipal enlaces={enlaces} />
+            </div>
+          ) : null}
         </ContenedorPagina>
       </header>
       {children}

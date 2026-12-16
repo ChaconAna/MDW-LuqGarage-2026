@@ -80,7 +80,7 @@ async function caso(i, probar){try{await probar();reportes.push({nombre:nombres[
     respuesta={mensajeExito:"Presupuestos incorporados.",ordenTrabajo:presupuestoAgregado()}; await enviar(inc());
     exigir(JSON.stringify(llamadas[0].datos.presupuestoIds)===JSON.stringify([id(2),id(12)]),"UUID fuera de página incluido");
     exigir(llamadas[0].ot===id(50),"UUID de OT fijo");
-    exigir(texto().includes("Tarea original")&&texto().includes("Tarea nueva")&&texto().includes("Procedencia: Presupuesto P-12"),"Detalle actualizado con procedencia");
+    exigir(texto().includes("Tarea original")&&texto().includes("Tarea nueva")&&document.querySelector('[aria-labelledby="sectores-orden"]').textContent.includes("Presupuesto P-12"),"Detalle actualizado con procedencia");
     exigir(texto().includes("Observación: Conservar")&&document.getElementById("observacion-"+id(102)),"Conserva observación y muestra nuevo sector");
     exigir(texto().includes("Selección (0)")&&!document.getElementById("presupuesto-"+id(2)),"Reinicia selección y refresca catálogo disponible");
   });
@@ -111,8 +111,8 @@ async function caso(i, probar){try{await probar();reportes.push({nombre:nombres[
   });
   await caso(4,async()=>{
     await montar();submit(fin());await pausa(10);exigir(llamadas.length===0,"No finaliza sin confirmación");
-    boton("Finalizar orden de trabajo").click();await pausa(15);exigir(texto().includes("Confirmar estado FINALIZADA")&&texto().includes("No representa la ejecución física"),"Explicación y destino explícitos");
-    boton("Cancelar").click();await pausa(10);exigir(llamadas.length===0&&!boton("Confirmar FINALIZADA"),"Cancelación no escribe");
+    boton("Finalizar orden de trabajo").click();await pausa(15);exigir(texto().includes("¿Finalizar la confección de la orden?")&&texto().includes("Esto no indica que las reparaciones hayan terminado."),"Explicación y destino explícitos");
+    boton("Cancelar").click();await pausa(10);exigir(llamadas.length===0&&!boton("Confirmar finalización"),"Cancelación no escribe");
     exigir(document.activeElement===boton("Finalizar orden de trabajo"),"Devuelve foco");
   });
   await caso(5,async()=>{
@@ -158,7 +158,7 @@ async function caso(i, probar){try{await probar();reportes.push({nombre:nombres[
   await caso(11,async()=>{
     await montar();exigir(textarea().labels.length===1&&textarea().tabIndex===0,"Textarea etiquetada y nativa");
     textarea().focus();exigir(document.activeElement===textarea(),"Foco disponible");boton("Finalizar orden de trabajo").click();await pausa(15);
-    exigir(document.activeElement===boton("Confirmar FINALIZADA")&&document.querySelector('[aria-labelledby="confirmar-finalizacion"]'),"Confirmación enfocada y nombrada");
+    exigir(document.activeElement===boton("Confirmar finalización")&&document.querySelector('[aria-labelledby="confirmar-finalizacion"]'),"Confirmación enfocada y nombrada");
   });
   await caso(12,async()=>{
     await montar();await escribir("Texto largo de observación que debe conservarse dentro de la pantalla ".repeat(10));

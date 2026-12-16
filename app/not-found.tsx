@@ -8,9 +8,6 @@ export default function NotFound() {
     <main>
       <ContenedorPagina ancho="narrow">
         <h1 className="text-2xl font-bold">Página no encontrada</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          La página solicitada no está disponible.
-        </p>
         <Link
           href="/"
           className={`${clasesEnlaceTexto} mt-6 inline-block`}

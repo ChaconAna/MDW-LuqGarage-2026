@@ -24,7 +24,7 @@ export default function DetalleOrdenTrabajo({ orden, esEncargado, children }: {
         <h3 id={`sector-${sector.id}`} className="font-semibold">{sector.nombre}</h3>
         <p className="whitespace-pre-wrap">Observación: {sector.observacion ?? "Sin observaciones."}</p>
         <ul className="space-y-3">{sector.reparaciones.map((tarea) => <li key={tarea.detalleReparacionId}>
-          <p>{tarea.reparacion.nombre}</p><p className="text-sm">Procedencia: Presupuesto {numeroPresupuesto(tarea.presupuestoId)}</p>
+          <p>{tarea.reparacion.nombre}</p><p className="text-sm">Presupuesto {numeroPresupuesto(tarea.presupuestoId)}</p>
         </li>)}</ul>
       </section>)}
     </section>

@@ -72,7 +72,7 @@ export default function SelectorCatalogoVehiculo({
         ) : null}
         {datos.opciones.map((opcion) => <option key={opcion.id} value={opcion.id}>{opcion.nombre}</option>)}
       </select>
-      {sinMarca ? <p>Seleccioná primero una Marca para consultar sus Modelos.</p> : (
+      {sinMarca ? <p>Seleccioná una marca para ver sus modelos.</p> : (
         <>
           {!cargando && !errorCatalogo && datos.total === 0 ? <p>No hay opciones disponibles para {etiqueta}.</p> : null}
           <nav aria-label={`Paginación de ${etiqueta}`} className="flex flex-wrap items-center gap-3">

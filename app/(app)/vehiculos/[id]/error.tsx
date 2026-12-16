@@ -16,7 +16,7 @@ export default function VehiculoDetalleError({ reset }: VehiculoDetalleErrorProp
         <section aria-labelledby="error-vehiculo-titulo" className="mt-6 rounded-lg border border-current/20 p-6">
           <div role="alert">
             <h2 id="error-vehiculo-titulo" className="text-lg font-semibold">No pudimos cargar el vehículo</h2>
-            <p className="mt-2 text-sm opacity-75">Ocurrió un problema inesperado. Intentá nuevamente.</p>
+            <p className="mt-2 text-sm opacity-75">Intentá nuevamente.</p>
           </div>
           <Button type="button" onClick={reset} className="mt-5">Reintentar</Button>
         </section>

@@ -98,7 +98,7 @@ export async function consultarCatalogoPresupuestoAction(entrada: unknown) {
   try {
     await requerirRol(["ENCARGADO_DEL_TALLER"]);
     const query = catalogoPresupuestoQuerySchema.safeParse(entrada);
-    if (!query.success) return { ok: false, error: "Los parámetros del catálogo no son válidos." } as const;
+    if (!query.success) return { ok: false, error: "La selección o la página no son válidas." } as const;
     const { tipo, page, limit } = query.data;
     const listar = tipo === "reparaciones" ? listarReparaciones : listarRepuestos;
     let datos = await listar(page, limit);
@@ -148,7 +148,7 @@ export async function registrarEnvioPresupuestoAction(
       }
     }
     revalidarTransicionPresupuesto(resultado.presupuesto);
-    return { mensajeExito: "El envío externo del presupuesto quedó registrado." };
+    return { mensajeExito: "Envío del presupuesto registrado." };
   } catch (error: unknown) {
     return errorTransicionPresupuesto(error);
   }
@@ -182,7 +182,7 @@ export async function registrarAprobacionPresupuestoAction(
       }
     }
     revalidarTransicionPresupuesto(resultado.presupuesto);
-    return devolverResultado({ mensajeExito: "La respuesta externa de aprobación quedó registrada." });
+    return devolverResultado({ mensajeExito: "Aprobación registrada." });
   } catch (error: unknown) {
     return devolverResultado(errorTransicionPresupuesto(error));
   }
@@ -202,7 +202,7 @@ export async function registrarRechazoPresupuestoAction(
       }
     }
     revalidarTransicionPresupuesto(resultado.presupuesto);
-    return { mensajeExito: "La respuesta externa de rechazo quedó registrada." };
+    return { mensajeExito: "Rechazo registrado." };
   } catch (error: unknown) {
     return errorTransicionPresupuesto(error);
   }
