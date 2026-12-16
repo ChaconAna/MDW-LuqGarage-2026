@@ -72,6 +72,89 @@ async function iniciarSesion(page: Page) {
   expect(respuesta.status()).toBe(200);
 }
 
+// Diagnóstico temporal de los POST al detalle, sin inspeccionar encabezados ni cuerpos.
+async function conDiagnosticoPresupuesto(
+  page: Page,
+  etiqueta: "[E2E-ENVIO]" | "[E2E-APROBACION]",
+  confirmarYVerificar: () => Promise<void>,
+) {
+  const urlDetalle = page.url();
+  const inicioObservacion = performance.now();
+  const solicitudes = new Map<Request, { numero: number; inicio: number }>();
+  let alertaRegistrada = false;
+  let consultaAlerta: Promise<void> | undefined;
+  const registrarSolicitud = (solicitud: Request) => {
+    if (solicitud.method() !== "POST" || solicitud.url() !== urlDetalle) return;
+    const numero = solicitudes.size + 1;
+    solicitudes.set(solicitud, { numero, inicio: performance.now() });
+    console.log(`${etiqueta} post_inicio`, { numero });
+  };
+  const registrarRespuesta = (respuesta: Response) => {
+    const solicitud = solicitudes.get(respuesta.request());
+    if (!solicitud) return;
+    console.log(`${etiqueta} post_respuesta`, {
+      numero: solicitud.numero,
+      estadoHttp: respuesta.status(),
+      duracionMs: Math.round(performance.now() - solicitud.inicio),
+    });
+  };
+  const registrarFin = (solicitud: Request) => {
+    const datos = solicitudes.get(solicitud);
+    if (!datos) return;
+    console.log(`${etiqueta} post_fin`, {
+      numero: datos.numero,
+      duracionMs: Math.round(performance.now() - datos.inicio),
+    });
+  };
+  const registrarFallo = (solicitud: Request) => {
+    const datos = solicitudes.get(solicitud);
+    if (!datos) return;
+    console.log(`${etiqueta} post_fallo`, {
+      numero: datos.numero,
+      duracionMs: Math.round(performance.now() - datos.inicio),
+    });
+  };
+  const observarAlerta = async () => {
+    if (alertaRegistrada) return;
+    try {
+      if (await page.locator('[role="alert"]:visible').first().isVisible()) {
+        alertaRegistrada = true;
+        console.log(`${etiqueta} alerta_visible`);
+      }
+    } catch {
+      // La observación no reemplaza el error original si se cierra la página.
+    }
+  };
+  page.on("request", registrarSolicitud);
+  page.on("response", registrarRespuesta);
+  page.on("requestfinished", registrarFin);
+  page.on("requestfailed", registrarFallo);
+  const observacionAlertas = setInterval(() => {
+    if (!consultaAlerta) {
+      consultaAlerta = observarAlerta().finally(() => { consultaAlerta = undefined; });
+    }
+  }, 250);
+  try {
+    console.log(`${etiqueta} confirmacion_inicio`);
+    await confirmarYVerificar();
+    console.log(`${etiqueta} exito_visible`);
+  } finally {
+    clearInterval(observacionAlertas);
+    page.off("request", registrarSolicitud);
+    page.off("response", registrarRespuesta);
+    page.off("requestfinished", registrarFin);
+    page.off("requestfailed", registrarFallo);
+    // Terminar la consulta en curso antes de la comprobación final, sin superponerlas.
+    await consultaAlerta;
+    await observarAlerta();
+    console.log(`${etiqueta} observacion_fin`, {
+      solicitudes: solicitudes.size,
+      alertaVisibleDetectada: alertaRegistrada,
+      duracionMs: Math.round(performance.now() - inicioObservacion),
+    });
+  }
+}
+
 test("completa Siniestro, Presupuesto aprobado y Orden de Trabajo finalizada", async ({
   page,
   request,
@@ -153,8 +236,12 @@ test("completa Siniestro, Presupuesto aprobado y Orden de Trabajo finalizada", a
   await expect(page.getByRole("listitem").filter({ hasText: manifiesto.reparacion.nombre })).toContainText("1000.00");
 
   await page.getByRole("button", { name: "Registrar envío", exact: true }).click();
-  await page.getByRole("button", { name: "Confirmar ENVIADO", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Envío del presupuesto registrado." })).toBeVisible();
+  await conDiagnosticoPresupuesto(page, "[E2E-ENVIO]", async () => {
+    await page.getByRole("button", { name: "Confirmar ENVIADO", exact: true }).click();
+    await expect(
+      page.getByRole("status").filter({ hasText: "Envío del presupuesto registrado." }),
+    ).toBeVisible({ timeout: 15000 });
+  });
   await page.reload();
   await expect(page.getByText("Estado: ENVIADO", { exact: true })).toBeVisible();
 
@@ -163,87 +250,14 @@ test("completa Siniestro, Presupuesto aprobado y Orden de Trabajo finalizada", a
     name: "Confirmar APROBADO",
     exact: true,
   });
-  // Diagnóstico temporal exclusivo de este paso; no inspecciona headers ni cuerpos.
-  const urlDetalle = page.url();
-  const inicioObservacion = performance.now();
-  const solicitudes = new Map<Request, { numero: number; inicio: number }>();
-  let alertaRegistrada = false;
-  let consultaAlerta: Promise<void> | undefined;
-  const registrarSolicitud = (solicitud: Request) => {
-    if (solicitud.method() !== "POST" || solicitud.url() !== urlDetalle) return;
-    const numero = solicitudes.size + 1;
-    solicitudes.set(solicitud, { numero, inicio: performance.now() });
-    console.log("[E2E-APROBACION] post_inicio", { numero });
-  };
-  const registrarRespuesta = (respuesta: Response) => {
-    const solicitud = solicitudes.get(respuesta.request());
-    if (!solicitud) return;
-    console.log("[E2E-APROBACION] post_respuesta", {
-      numero: solicitud.numero,
-      estadoHttp: respuesta.status(),
-      duracionMs: Math.round(performance.now() - solicitud.inicio),
-    });
-  };
-  const registrarFin = (solicitud: Request) => {
-    const datos = solicitudes.get(solicitud);
-    if (!datos) return;
-    console.log("[E2E-APROBACION] post_fin", {
-      numero: datos.numero,
-      duracionMs: Math.round(performance.now() - datos.inicio),
-    });
-  };
-  const registrarFallo = (solicitud: Request) => {
-    const datos = solicitudes.get(solicitud);
-    if (!datos) return;
-    console.log("[E2E-APROBACION] post_fallo", {
-      numero: datos.numero,
-      duracionMs: Math.round(performance.now() - datos.inicio),
-    });
-  };
-  const observarAlerta = async () => {
-    if (alertaRegistrada) return;
-    try {
-      if (await page.locator('[role="alert"]:visible').first().isVisible()) {
-        alertaRegistrada = true;
-        console.log("[E2E-APROBACION] alerta_visible");
-      }
-    } catch {
-      // La observación no reemplaza el error original si se cierra la página.
-    }
-  };
-  page.on("request", registrarSolicitud);
-  page.on("response", registrarRespuesta);
-  page.on("requestfinished", registrarFin);
-  page.on("requestfailed", registrarFallo);
-  const observacionAlertas = setInterval(() => {
-    if (!consultaAlerta) {
-      consultaAlerta = observarAlerta().finally(() => { consultaAlerta = undefined; });
-    }
-  }, 250);
-  try {
-    console.log("[E2E-APROBACION] confirmacion_inicio");
+  await conDiagnosticoPresupuesto(page, "[E2E-APROBACION]", async () => {
     await confirmarAprobacion.click();
     await expect(
       page.getByRole("status").filter({
         hasText: "Aprobación registrada.",
       }),
     ).toBeVisible({ timeout: 15000 });
-    console.log("[E2E-APROBACION] exito_visible");
-  } finally {
-    clearInterval(observacionAlertas);
-    page.off("request", registrarSolicitud);
-    page.off("response", registrarRespuesta);
-    page.off("requestfinished", registrarFin);
-    page.off("requestfailed", registrarFallo);
-    // Terminar la consulta en curso antes de la comprobación final, sin superponerlas.
-    await consultaAlerta;
-    await observarAlerta();
-    console.log("[E2E-APROBACION] observacion_fin", {
-      solicitudes: solicitudes.size,
-      alertaVisibleDetectada: alertaRegistrada,
-      duracionMs: Math.round(performance.now() - inicioObservacion),
-    });
-  }
+  });
   await page.reload();
   await expect(page.getByText("Estado: APROBADO", { exact: true })).toBeVisible();
 
