@@ -154,7 +154,7 @@ describe("detalle de Vehículo", () => {
     deps.obtener.mockResolvedValue(vehiculo(1, false));
     const pagina = html(await VehiculoDetallePage({ params: Promise.resolve({ id }) }));
     expect(pagina).toContain("Inactivo");
-    expect(pagina).toContain("Sus datos e historial se conservan");
+    expect(pagina).toContain("Conserva su historial y no está disponible para nuevos registros.");
     expect(pagina).not.toContain("Dar de baja");
     expect(pagina).not.toContain("Reactivar");
   });

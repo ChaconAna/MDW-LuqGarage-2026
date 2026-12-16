@@ -28,7 +28,6 @@ export default function SelectorVehiculoActivo({
   pagina,
   totalPaginas,
   total,
-  limite,
 }: SelectorVehiculoActivoProps) {
   const { pendiente, seleccionar, hrefPagina } = useNavegacionSelectores();
 
@@ -55,8 +54,7 @@ export default function SelectorVehiculoActivo({
         <fieldset className="space-y-3" aria-describedby={errorSeleccion ? "error-seleccion-vehiculo" : undefined}>
           <legend className="font-medium">Seleccionar vehículo activo</legend>
           <p>
-            Mostrando {vehiculos.length} de {total} vehículos activos (hasta {limite}{" "}
-            por página).
+            {total} {total === 1 ? "vehículo activo" : "vehículos activos"}.
           </p>
           <ul className="divide-y divide-current/20 rounded-lg border border-current/20">
             {vehiculos.map((vehiculo) => (

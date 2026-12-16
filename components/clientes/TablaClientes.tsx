@@ -39,7 +39,7 @@ export default function TablaClientes({
   return (
     <>
       <p className="mt-4 text-sm opacity-75">
-        Mostrando {clientes.length} de {total} clientes registrados.
+        {total} {total === 1 ? "cliente registrado" : "clientes registrados"}.
       </p>
 
       <nav

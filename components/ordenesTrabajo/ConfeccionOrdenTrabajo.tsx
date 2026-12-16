@@ -47,7 +47,7 @@ export default function ConfeccionOrdenTrabajo({ inicialOrden, catalogoInicial }
   useEffect(() => { if (confirmando) confirmar.current?.focus(); }, [confirmando]);
   const incorporados = useCallback((actualizada: Orden) => {
     setOrden(actualizada);
-    setMensajeExito("Los presupuestos se incorporaron a la orden de trabajo.");
+    setMensajeExito("Presupuestos incorporados a la orden de trabajo.");
   }, []);
 
   function ejecutar(operacion: Operacion) {
@@ -83,7 +83,7 @@ export default function ConfeccionOrdenTrabajo({ inicialOrden, catalogoInicial }
                 }} />
             </div>)}
             {resultado.errorObservaciones && !mensajeExito ? <p id="error-observaciones" role="alert">{resultado.errorObservaciones}</p> : null}
-            {orden.sectores.length === 0 ? <p>No hay sectores cuyas observaciones puedan editarse.</p> : null}
+            {orden.sectores.length === 0 ? <p>No hay sectores para editar.</p> : null}
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button type="submit" disabled={!sinGuardar}>{pendiente ? "Guardando…" : "Guardar observaciones"}</Button>
               <Button type="button" variant="outline" disabled={!sinGuardar} onClick={() => { if (!bloqueo.current && !ocupada) setCambios({}); }}>Descartar cambios</Button>
@@ -94,23 +94,23 @@ export default function ConfeccionOrdenTrabajo({ inicialOrden, catalogoInicial }
       </section>
       <section aria-labelledby="incorporar-ot" className="min-w-0 space-y-4 rounded-lg border border-current/20 p-4">
         <h2 id="incorporar-ot" className="text-xl font-semibold">Incorporar presupuestos</h2>
-        <p>Los presupuestos ya incluidos se conservan y no pueden quitarse ni reasignarse.</p>
+        <p>Los presupuestos incorporados no se pueden quitar ni reasignar.</p>
         <FormularioOrdenTrabajo siniestroId={orden.siniestro.id} inicial={catalogoInicial} incorporacion={{
           ordenTrabajoId: orden.id, bloqueado: pendiente || sinGuardar, bloqueo, onActividad: setActividadSelector, onGuardado: incorporados,
         }} />
       </section>
       <section aria-labelledby="finalizar-ot" className="space-y-4 rounded-lg border border-current/20 p-4">
         <h2 id="finalizar-ot" className="text-xl font-semibold">Finalizar confección</h2>
-        <p id="ayuda-finalizar-ot">Esta operación concluye la confección administrativa y habilita la consulta del Mecánico. No representa la ejecución física de las reparaciones. La orden no podrá reabrirse.</p>
+        <p id="ayuda-finalizar-ot">La orden quedará disponible para el mecánico y no podrá reabrirse. Esto no indica que las reparaciones hayan terminado.</p>
         <form aria-label="Finalizar orden de trabajo" onSubmit={(event) => { event.preventDefault(); ejecutar({ tipo: "finalizar" }); }} aria-describedby="ayuda-finalizar-ot">
           <fieldset disabled={ocupada || sinGuardar} className="min-w-0 space-y-4">
             <legend className="sr-only">Finalización de orden de trabajo</legend>
             <Button ref={abrirConfirmacion} type="button" variant="outline" onClick={() => { if (!bloqueo.current && !ocupada && !sinGuardar) setConfirmando(true); }}>Finalizar orden de trabajo</Button>
             {confirmando ? <div role="group" aria-labelledby="confirmar-finalizacion" className="space-y-3">
-              <h3 id="confirmar-finalizacion" className="font-semibold">Confirmar estado FINALIZADA</h3>
-              <p>Se registrará la orden como FINALIZADA y se retirarán los controles de edición.</p>
+              <h3 id="confirmar-finalizacion" className="font-semibold">¿Finalizar la confección de la orden?</h3>
+              <p>La orden ya no podrá modificarse.</p>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Button ref={confirmar} type="submit">Confirmar FINALIZADA</Button>
+                <Button ref={confirmar} type="submit">Confirmar finalización</Button>
                 <Button type="button" variant="outline" onClick={() => {
                   if (bloqueo.current || ocupada) return;
                   setConfirmando(false); abrirConfirmacion.current?.focus();
@@ -120,7 +120,7 @@ export default function ConfeccionOrdenTrabajo({ inicialOrden, catalogoInicial }
           </fieldset>
         </form>
       </section>
-      <p role="status">{pendiente ? "Guardando cambios en la orden de trabajo…" : actividadSelector ? "Procesando selección de presupuestos…" : null}</p>
+      <p role="status">{pendiente ? "Guardando cambios…" : actividadSelector ? "Actualizando selección…" : null}</p>
     </div> : null}
   </DetalleOrdenTrabajo>;
 }

@@ -24,7 +24,7 @@ export default function TablaVehiculos({
   return (
     <>
       <p className="mt-4 text-sm opacity-75">
-        Mostrando {vehiculos.length} de {total} vehículos registrados.
+        {total} {total === 1 ? "vehículo registrado" : "vehículos registrados"}.
       </p>
       <nav aria-label="Paginación de vehículos" className="mt-5 flex flex-wrap items-center gap-3">
         {pagina > 1 ? (

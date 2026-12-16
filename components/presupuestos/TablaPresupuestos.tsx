@@ -32,7 +32,7 @@ export default function TablaPresupuestos({
   return (
     <>
       <p className="mt-4 text-sm opacity-75">
-        Mostrando {presupuestos.length} de {total} presupuestos registrados.
+        {total} {total === 1 ? "presupuesto registrado" : "presupuestos registrados"}.
       </p>
       <nav aria-label="Paginación de presupuestos" className="mt-5 flex flex-wrap items-center gap-3">
         {pagina > 1 ? (

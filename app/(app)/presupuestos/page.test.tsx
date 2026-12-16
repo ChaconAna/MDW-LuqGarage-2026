@@ -64,7 +64,7 @@ describe("consulta global de presupuestos", () => {
     const html = await renderizar();
     expect(html).toContain("<h1");
     expect(html).toContain(">Presupuestos</h1>");
-    expect(html).toContain("Consultá los presupuestos registrados");
+    expect(html).not.toContain("Consultá los presupuestos registrados");
     expect(deps.listar).toHaveBeenCalledExactlyOnceWith(1, 10);
     expect(deps.usuario.mock.invocationCallOrder[0]!).toBeLessThan(deps.listar.mock.invocationCallOrder[0]!);
     expect(html).not.toContain("<form");
@@ -100,7 +100,7 @@ describe("consulta global de presupuestos", () => {
       expect(html).toContain(`href="/siniestros/${presupuesto.siniestro.id}"`);
       expect(html).toContain(`>${presupuesto.siniestro.numeroSiniestro}</a>`);
     }
-    expect(html).toContain("Mostrando 10 de 11 presupuestos registrados.");
+    expect(html).toContain("11 presupuestos registrados.");
     expect(html).toContain('aria-label="Paginación de presupuestos"');
     expect(html).toContain('<span class="text-sm">Página 1 de 2</span>');
     expect(html).not.toContain("aria-current");
@@ -123,7 +123,7 @@ describe("consulta global de presupuestos", () => {
     expect(ultima).toContain('href="/presupuestos"');
     expect(ultima).toMatch(/<button[^>]*disabled=""[^>]*aria-label="Página siguiente no disponible"/);
     expect(ultima).toContain("Página 2 de 2");
-    expect(ultima).toContain("Mostrando 1 de 11 presupuestos registrados.");
+    expect(ultima).toContain("11 presupuestos registrados.");
   });
 
   it("habilita ambos controles en una página intermedia", async () => {

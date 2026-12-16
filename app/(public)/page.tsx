@@ -32,10 +32,10 @@ export default async function Home() {
     <main className="mx-auto max-w-2xl p-8">
       <h1 className="text-2xl font-bold">LuqGarage</h1>
       <p className="mt-2 text-sm opacity-70">
-        Sistema de gestión para un taller de chapa y pintura.
+        Gestión de talleres de chapa y pintura.
       </p>
       <p className="mt-6 text-sm">
-        Todavía no hay una pantalla disponible para tu rol.
+        No hay pantallas disponibles para tu rol.
       </p>
     </main>
   );

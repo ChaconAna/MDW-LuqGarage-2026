@@ -25,7 +25,7 @@ export async function actualizarVehiculoAction(
   try {
     await requerirRol(["RECEPCIONISTA", "ENCARGADO_DEL_TALLER"]);
     const parametros = parametrosVehiculoSchema.safeParse({ id });
-    if (!parametros.success) return { errores: {}, errorGeneral: "El id del vehículo no es válido." };
+    if (!parametros.success) return { errores: {}, errorGeneral: "El vehículo indicado no es válido." };
     const datos = altaVehiculoSchema.safeParse(entrada);
     if (!datos.success) {
       const errores: EstadoFormularioVehiculo["errores"] = {};

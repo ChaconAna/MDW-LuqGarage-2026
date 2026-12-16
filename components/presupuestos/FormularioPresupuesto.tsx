@@ -65,17 +65,17 @@ export default function FormularioPresupuesto(props: FormularioPresupuestoProps)
         <div className="space-y-2">
           <label htmlFor="numero-presupuesto" className="block font-medium">Número de presupuesto (obligatorio)</label>
           <Input id="numero-presupuesto" value={numero} onChange={(evento) => setNumero(evento.target.value)} readOnly={Boolean(inicial)} required aria-invalid={Boolean(estado.errores.numeroPresupuesto)} aria-describedby="ayuda-numero-presupuesto error-numero-presupuesto" />
-          <p id="ayuda-numero-presupuesto" className="text-sm">El número y el siniestro no pueden modificarse después del alta.</p>
+          <p id="ayuda-numero-presupuesto" className="text-sm">El número y el siniestro no se pueden cambiar después de guardar.</p>
           <p id="error-numero-presupuesto" className="text-sm">{estado.errores.numeroPresupuesto}</p>
         </div>
         <section aria-labelledby="titulo-reparaciones" aria-describedby={erroresReparaciones.reparaciones ? "error-reparaciones" : undefined} className="min-w-0 space-y-4 rounded-lg border border-current/20 p-4">
           <h2 id="titulo-reparaciones" className="text-xl font-semibold">Reparaciones obligatorias</h2>
-          <p className="text-sm">Agregá al menos una reparación. Costo con punto y dos decimales, por ejemplo 0.00.</p>
+          <p className="text-sm">Agregá al menos una reparación. Ingresá el costo con punto y dos decimales (ej.: 0.00).</p>
           <SelectorCatalogoPresupuesto tipo="reparaciones" inicial={catalogoReparaciones} seleccionados={reparaciones.map(({ reparacionId }) => reparacionId)} disabled={pendiente} onAgregar={(opcion) => {
             setReparaciones((actuales) => actuales.some(({ reparacionId }) => reparacionId === opcion.id) ? actuales : [...actuales, { reparacionId: opcion.id, nombre: opcion.nombre, costo: "" }]);
             setRespuestaSinErroresReparaciones(estado);
           }} />
-          {reparaciones.length === 0 ? <p>No incorporaste reparaciones.</p> : null}
+          {reparaciones.length === 0 ? <p>No hay reparaciones.</p> : null}
           {reparaciones.map((detalle, indice) => {
             const errorCosto = erroresReparaciones[`reparaciones.${indice}.costo`];
             const errorId = erroresReparaciones[`reparaciones.${indice}.reparacionId`];
@@ -101,7 +101,7 @@ export default function FormularioPresupuesto(props: FormularioPresupuestoProps)
             setRepuestos((actuales) => actuales.some(({ repuestoId }) => repuestoId === opcion.id) ? actuales : [...actuales, { repuestoId: opcion.id, nombre: opcion.nombre, cantidad: "1" }]);
             setRespuestaSinErroresRepuestos(estado);
           }} />
-          {repuestos.length === 0 ? <p>No incorporaste repuestos.</p> : null}
+          {repuestos.length === 0 ? <p>Sin repuestos.</p> : null}
           {repuestos.map((detalle, indice) => {
             const errorCantidad = erroresRepuestos[`repuestos.${indice}.cantidad`];
             const errorId = erroresRepuestos[`repuestos.${indice}.repuestoId`];
@@ -123,7 +123,7 @@ export default function FormularioPresupuesto(props: FormularioPresupuestoProps)
         </section>
       </fieldset>
       <p aria-live="polite" className="break-words">Total de reparaciones: {total ?? "Completá los costos con el formato indicado."}</p>
-      <p className="text-sm">Los repuestos no integran el total. Los cambios se guardan únicamente al confirmar.</p>
+      <p className="text-sm">Los cambios se guardan al confirmar.</p>
       <p role="status">{pendiente ? "Guardando… Esperá el resultado antes de salir." : null}</p>
       <Button type="submit" disabled={pendiente} className="w-full sm:w-auto">{pendiente ? "Guardando…" : "Guardar borrador"}</Button>
     </form>

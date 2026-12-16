@@ -107,8 +107,7 @@ export default function FormularioCliente({
       className="min-w-0 space-y-6"
     >
       <p>
-        Todos los campos son obligatorios. La Provincia se completa a partir de
-        la Localidad.
+        Todos los campos son obligatorios.
       </p>
 
       {estado.errorGeneral ? (

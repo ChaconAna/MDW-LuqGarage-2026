@@ -49,7 +49,7 @@ export default function FormularioVehiculo({ marcasIniciales, tiposIniciales, ve
 
   return (
     <form ref={formulario} onSubmit={guardar} noValidate aria-busy={pendiente} className="min-w-0 space-y-6">
-      <p>Todos los campos son obligatorios. Seleccioná la Marca y luego uno de sus Modelos.</p>
+      <p>Todos los campos son obligatorios.</p>
       {estado.errorGeneral ? <p ref={mensaje} role="alert" tabIndex={-1} className="rounded-md border border-current/30 p-3">{estado.errorGeneral}</p> : null}
       <fieldset disabled={pendiente} className="min-w-0 space-y-4">
         <legend className="mb-3 text-xl font-semibold">Datos del vehículo</legend>

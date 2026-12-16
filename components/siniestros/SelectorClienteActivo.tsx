@@ -28,7 +28,6 @@ export default function SelectorClienteActivo({
   pagina,
   totalPaginas,
   total,
-  limite,
 }: SelectorClienteActivoProps) {
   const { pendiente, seleccionar, hrefPagina } = useNavegacionSelectores();
 
@@ -55,8 +54,7 @@ export default function SelectorClienteActivo({
         <fieldset className="space-y-3" aria-describedby={errorSeleccion ? "error-seleccion-cliente" : undefined}>
           <legend className="font-medium">Seleccionar cliente activo</legend>
           <p>
-            Mostrando {clientes.length} de {total} clientes activos (hasta {limite}{" "}
-            por página).
+            {total} {total === 1 ? "cliente activo" : "clientes activos"}.
           </p>
           <ul className="divide-y divide-current/20 rounded-lg border border-current/20">
             {clientes.map((cliente) => (

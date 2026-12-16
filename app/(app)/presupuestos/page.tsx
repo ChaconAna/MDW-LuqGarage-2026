@@ -50,9 +50,6 @@ export default async function PresupuestosPage({ searchParams }: PresupuestosPag
     <main>
       <ContenedorPagina ancho="wide">
         <h1 className="text-2xl font-bold">Presupuestos</h1>
-        <p className="mt-3 text-muted-foreground">
-          Consultá los presupuestos registrados y el siniestro al que pertenece cada uno.
-        </p>
         {presupuestos.length === 0 ? (
           <p className="mt-6 rounded-lg border border-current/20 p-6">
             No hay presupuestos registrados.

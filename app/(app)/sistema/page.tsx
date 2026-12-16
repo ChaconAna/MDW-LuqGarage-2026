@@ -33,20 +33,15 @@ export default async function SistemaPage() {
         <header>
           <h1 className="text-2xl font-bold">Sistema de diseño</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Referencia visual de los estilos y componentes reutilizables de
-            LuqGarage.
+            Ejemplos de la interfaz de LuqGarage.
           </p>
         </header>
 
         <div className="mt-8 space-y-10">
           <section aria-labelledby="sistema-colores">
             <h2 id="sistema-colores" className="text-lg font-semibold">
-              Colores y tokens
+              Colores
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              LuqGarage utiliza un tema oscuro permanente en toda la
-              aplicación.
-            </p>
 
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               <li className="rounded-lg border border-border p-3">
@@ -54,61 +49,61 @@ export default async function SistemaPage() {
                   aria-hidden="true"
                   className="h-12 rounded-md border border-border bg-background"
                 />
-                <code className="mt-2 block text-sm">background</code>
+                <code className="mt-2 block text-sm">Fondo</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div
                   aria-hidden="true"
                   className="h-12 rounded-md bg-foreground"
                 />
-                <code className="mt-2 block text-sm">foreground</code>
+                <code className="mt-2 block text-sm">Texto</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div aria-hidden="true" className="h-12 rounded-md bg-link" />
-                <code className="mt-2 block text-sm">link</code>
+                <code className="mt-2 block text-sm">Enlaces</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div
                   aria-hidden="true"
                   className="h-12 rounded-md bg-focus-ring"
                 />
-                <code className="mt-2 block text-sm">focus-ring</code>
+                <code className="mt-2 block text-sm">Foco</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div
                   aria-hidden="true"
                   className="h-12 rounded-md bg-primary"
                 />
-                <code className="mt-2 block text-sm">primary</code>
+                <code className="mt-2 block text-sm">Principal</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div
                   aria-hidden="true"
                   className="h-12 rounded-md bg-secondary"
                 />
-                <code className="mt-2 block text-sm">secondary</code>
+                <code className="mt-2 block text-sm">Secundario</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div aria-hidden="true" className="h-12 rounded-md bg-muted" />
-                <code className="mt-2 block text-sm">muted</code>
+                <code className="mt-2 block text-sm">Suave</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div
                   aria-hidden="true"
                   className="h-12 rounded-md bg-destructive"
                 />
-                <code className="mt-2 block text-sm">destructive</code>
+                <code className="mt-2 block text-sm">Alerta</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div
                   aria-hidden="true"
                   className="h-12 rounded-md border-4 border-border bg-background"
                 />
-                <code className="mt-2 block text-sm">border</code>
+                <code className="mt-2 block text-sm">Bordes</code>
               </li>
               <li className="rounded-lg border border-border p-3">
                 <div aria-hidden="true" className="h-12 rounded-md bg-input" />
-                <code className="mt-2 block text-sm">input</code>
+                <code className="mt-2 block text-sm">Campos</code>
               </li>
             </ul>
           </section>
@@ -120,9 +115,9 @@ export default async function SistemaPage() {
             <div className="mt-4 space-y-4 rounded-lg border border-border p-5">
               <p className="text-2xl font-bold">Título principal</p>
               <p className="text-lg font-semibold">Título de sección</p>
-              <p>Texto de lectura general para contenidos de la aplicación.</p>
+              <p>Texto principal.</p>
               <p className="text-sm text-muted-foreground">
-                Texto auxiliar para información secundaria.
+                Texto de ayuda.
               </p>
               <a
                 href="#sistema-botones"
@@ -240,7 +235,7 @@ export default async function SistemaPage() {
               Estados visuales
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Son vistas estáticas de referencia y no anuncian eventos reales.
+              Ejemplos de mensajes.
             </p>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -269,7 +264,7 @@ export default async function SistemaPage() {
                   Vacío
                 </h3>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  No hay elementos registrados todavía.
+                  No hay registros.
                 </p>
               </article>
 
@@ -281,7 +276,7 @@ export default async function SistemaPage() {
                   Sin resultados
                 </h3>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  No hay elementos que coincidan con la búsqueda.
+                  No hay resultados para esta búsqueda.
                 </p>
               </article>
 

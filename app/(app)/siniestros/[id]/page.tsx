@@ -110,7 +110,7 @@ export default async function SiniestroDetallePage({
               </div>
             </dl>
             <p className="mt-4 text-xs opacity-75">
-              Fechas expresadas en hora de Buenos Aires.
+              Hora de Buenos Aires.
             </p>
           </SeccionDetalleSiniestro>
 
@@ -185,10 +185,10 @@ export default async function SiniestroDetallePage({
 
           <SeccionDetalleSiniestro
             idTitulo="documentos-siniestro"
-            titulo="Documentos asociados"
+            titulo="Documentación"
           >
             {siniestro.documentos.length === 0 ? (
-              <p className="mt-4">No hay documentos asociados.</p>
+              <p className="mt-4">No hay documentación.</p>
             ) : (
               <ul className="mt-4 list-inside list-disc space-y-1">
                 {siniestro.documentos.map((documento) => (

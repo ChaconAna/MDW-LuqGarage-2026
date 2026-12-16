@@ -18,7 +18,7 @@ export default async function NuevaOrdenTrabajoPage({ params }: { params: Promis
   const inicial = await listarPresupuestosAprobadosDisponibles(siniestro.id, 1, 10);
   return <main><ContenedorPagina ancho="narrow"><div className="space-y-6">
     <Link href={`/siniestros/${siniestro.id}`} className={clasesEnlaceTexto}>Volver al siniestro</Link>
-    <header><h1 className="text-2xl font-bold">Crear orden de trabajo</h1><p className="break-words">Siniestro {siniestro.numeroSiniestro}</p><p>La orden se creará en estado BORRADOR.</p></header>
+    <header><h1 className="text-2xl font-bold">Crear orden de trabajo</h1><p className="break-words">Siniestro {siniestro.numeroSiniestro}</p><p>Se guardará como borrador.</p></header>
     <FormularioOrdenTrabajo siniestroId={siniestro.id} inicial={inicial} />
   </div></ContenedorPagina></main>;
 }

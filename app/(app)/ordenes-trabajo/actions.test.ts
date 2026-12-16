@@ -66,7 +66,7 @@ describe("creación de OT desde Action", () => {
   it.each([
     ["SINIESTRO_NO_ENCONTRADO", /siniestro ya no existe/],
     ["PRESUPUESTO_NO_ENCONTRADO", /ya no existen/], ["PRESUPUESTO_NO_APROBADO", /APROBADOS/],
-    ["PRESUPUESTO_OTRO_SINIESTRO", /este siniestro/], ["PRESUPUESTO_YA_ASOCIADO", /ya asoció/],
+    ["PRESUPUESTO_OTRO_SINIESTRO", /este siniestro/], ["PRESUPUESTO_YA_ASOCIADO", /ya pertenece a una orden de trabajo/],
   ])("traduce %s sin anunciar éxito", async (motivo, mensaje) => {
     d.crear.mockResolvedValue({ creada: false, motivo });
     expect((await crearOrdenTrabajoAction(siniestroId, {}, [presupuestoId])).errorGeneral).toMatch(mensaje);

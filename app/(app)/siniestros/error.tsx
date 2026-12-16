@@ -23,7 +23,7 @@ export default function SiniestrosError({ reset }: SiniestrosErrorProps) {
               No pudimos cargar los siniestros
             </h2>
             <p className="mt-2 text-sm opacity-75">
-              Ocurrió un problema inesperado. Intentá nuevamente.
+              Intentá nuevamente.
             </p>
           </div>
 

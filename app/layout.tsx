@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "LuqGarage",
-  description: "Sistema desarrollado en Metodologías de Desarrollo Web — UAI",
+  description: "Gestión de talleres de chapa y pintura.",
 };
 
 export default function RootLayout({

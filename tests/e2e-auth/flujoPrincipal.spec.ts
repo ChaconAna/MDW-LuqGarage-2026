@@ -116,7 +116,7 @@ test("completa Siniestro, Presupuesto aprobado y Orden de Trabajo finalizada", a
   await page.getByRole("button", { name: "Registrar siniestro", exact: true }).click();
   await expect(page.getByRole("heading", { name: `Siniestro ${manifiesto.playwright.numeroSiniestro}` })).toBeVisible();
   await expect(page.getByText("Estado: REGISTRADO", { exact: true })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Documentos asociados" }).getByRole("listitem")).toHaveCount(6);
+  await expect(page.getByRole("region", { name: "Documentación" }).getByRole("listitem")).toHaveCount(6);
 
   const credencialStorage = crearCredencialStorageE2e(
     process.env.AUTENTICACION_E2E_CREDENCIAL!,
@@ -152,9 +152,9 @@ test("completa Siniestro, Presupuesto aprobado y Orden de Trabajo finalizada", a
   await expect(page.getByText("Estado: BORRADOR", { exact: true })).toBeVisible();
   await expect(page.getByRole("listitem").filter({ hasText: manifiesto.reparacion.nombre })).toContainText("1000.00");
 
-  await page.getByRole("button", { name: "Registrar envío externo", exact: true }).click();
+  await page.getByRole("button", { name: "Registrar envío", exact: true }).click();
   await page.getByRole("button", { name: "Confirmar ENVIADO", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "El envío externo del presupuesto quedó registrado." })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Envío del presupuesto registrado." })).toBeVisible();
   await page.reload();
   await expect(page.getByText("Estado: ENVIADO", { exact: true })).toBeVisible();
 
@@ -225,7 +225,7 @@ test("completa Siniestro, Presupuesto aprobado y Orden de Trabajo finalizada", a
     await confirmarAprobacion.click();
     await expect(
       page.getByRole("status").filter({
-        hasText: "La respuesta externa de aprobación quedó registrada.",
+        hasText: "Aprobación registrada.",
       }),
     ).toBeVisible({ timeout: 15000 });
     console.log("[E2E-APROBACION] exito_visible");
@@ -261,8 +261,8 @@ test("completa Siniestro, Presupuesto aprobado y Orden de Trabajo finalizada", a
   await expect(page.getByText(manifiesto.reparacion.nombre, { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Finalizar orden de trabajo", exact: true }).click();
-  await page.getByRole("button", { name: "Confirmar FINALIZADA", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "La confección de la orden de trabajo quedó FINALIZADA." })).toBeVisible();
+  await page.getByRole("button", { name: "Confirmar finalización", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Confección finalizada. La orden está disponible para consulta." })).toBeVisible();
   await page.reload();
   await expect(page.getByText("Estado: FINALIZADA", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Finalizar orden de trabajo", exact: true })).toHaveCount(0);

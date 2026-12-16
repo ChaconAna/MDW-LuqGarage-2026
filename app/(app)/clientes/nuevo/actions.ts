@@ -125,7 +125,7 @@ export async function consultarLocalidadesAction(entrada: unknown) {
     if (!resultadoQuery.success) {
       return {
         ok: false,
-        error: "Los parámetros de búsqueda de Localidades no son válidos.",
+        error: "La búsqueda de localidades no es válida.",
       } as const;
     }
 
@@ -148,7 +148,7 @@ export async function consultarLocalidadesAction(entrada: unknown) {
     console.error("Falló la consulta del catálogo de Localidades.");
     return {
       ok: false,
-      error: "No pudimos cargar las Localidades. Intentá nuevamente.",
+      error: "No pudimos cargar las localidades. Intentá nuevamente.",
     } as const;
   }
 }

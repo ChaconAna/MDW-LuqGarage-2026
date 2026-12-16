@@ -18,13 +18,13 @@ import { convertirFormDataSiniestro } from "@/lib/services/siniestroMultipart";
 
 const mensajesValidacion = {
   numeroSiniestro: "Ingresá el número de siniestro.",
-  fechaSiniestro: "Ingresá una fecha calendario válida.",
+  fechaSiniestro: "Ingresá una fecha válida.",
   gradoDano: "Seleccioná un grado de daño válido.",
   numeroPoliza: "Ingresá el número de póliza.",
   clienteId: "Seleccioná un cliente activo válido.",
   vehiculoId: "Seleccioná un vehículo activo válido.",
   aseguradoraId: "Seleccioná una aseguradora activa válida.",
-  documentos: "Adjuntá exactamente una fotografía por cada una de las seis categorías obligatorias.",
+  documentos: "Adjuntá una foto por cada categoría obligatoria.",
 } as const;
 
 function esCampoError(campo: unknown): campo is CampoErrorRegistroSiniestro {

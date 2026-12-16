@@ -54,7 +54,7 @@ export default function BajaVehiculo({ vehiculoId, activo }: BajaVehiculoProps) 
       {resultado.errorGeneral ? <p ref={mensaje} role="alert" tabIndex={-1}>{resultado.errorGeneral}</p> : null}
       {resultado.mensajeExito ? <p ref={mensaje} role="status" tabIndex={-1}>{resultado.mensajeExito}</p> : null}
       {!disponible && !resultado.mensajeExito ? (
-        <p>Este vehículo está inactivo. Sus datos e historial se conservan y no puede utilizarse en nuevas operaciones.</p>
+        <p>Este vehículo está inactivo. Conserva su historial y no está disponible para nuevos registros.</p>
       ) : null}
       {disponible ? (
         <form onSubmit={confirmar} aria-busy={pendiente}>
@@ -65,7 +65,7 @@ export default function BajaVehiculo({ vehiculoId, activo }: BajaVehiculoProps) 
             {confirmando ? (
               <div role="group" aria-labelledby="confirmar-baja-titulo" aria-describedby="confirmar-baja-descripcion" className="space-y-3">
                 <h3 id="confirmar-baja-titulo" className="font-semibold">¿Confirmás la baja de este vehículo?</h3>
-                <p id="confirmar-baja-descripcion">Quedará inactivo y no podrá utilizarse en nuevas operaciones. Permanecerá visible en el listado y conservará su historial.</p>
+                <p id="confirmar-baja-descripcion">Quedará inactivo para nuevos registros y conservará su historial.</p>
                 <div className="flex flex-wrap gap-3">
                   <Button ref={botonConfirmar} type="submit">Confirmar baja</Button>
                   <Button type="button" variant="outline" onClick={() => {
